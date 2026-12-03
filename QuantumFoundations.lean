@@ -15,6 +15,7 @@ public import QuantumFoundations.TraceDistance
 public import QuantumFoundations.Measurement
 public import QuantumFoundations.UnitaryChannel
 public import QuantumFoundations.Instrument
+public import QuantumFoundations.Instrument.OfSubInstrument
 public import QuantumFoundations.InstrumentCP
 public import QuantumFoundations.QRHL
 public import QuantumFoundations.GentleMeasurement
@@ -68,5 +69,6 @@ public import QuantumFoundations.Pure.Tensor
 public import QuantumFoundations.SubInstrument.Relabel
 public import QuantumFoundations.SubInstrument.Subsystem
 
--- Agreement of the CPMap and MatrixMap developments.
+-- Agreement of the two developments: maps, states and instruments.
 public import QuantumFoundations.Bridge.CPMap
+public import QuantumFoundations.Bridge.Instrument
