@@ -10,7 +10,7 @@ public import QuantumFoundations.Instrument
 public import QuantumFoundations.InstrumentCP
 public import Mathlib.Analysis.Matrix.PosDef
 public import Mathlib.Analysis.Matrix.Order
-public import QuantumFoundations.ForMathlib.MatrixPosSemidef
+public import QuantumFoundations.ForMathlib.Analysis.Complex.Basic
 
 /-!
 # Gentle Measurement Lemma
