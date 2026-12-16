@@ -649,12 +649,12 @@ variable {M : Type u} [Fintype M] [DecidableEq M]
 value. -/
 @[expose]
 noncomputable def ofUnitary (U : Matrix.unitaryGroup M ℂ) : SubInstrument M M PUnit.{w + 1} :=
-  SubInstrument.ofContraction (U : Matrix M M ℂ) (l2_opNorm_le_one_of_mem_unitaryGroup U.2)
+  SubInstrument.ofContraction (U : Matrix M M ℂ) (l2_opNorm_le_one_of_mem_unitaryGroup U.property)
 
 /-- Applying a unitary is lossless. -/
 theorem lossless_ofUnitary (U : Matrix.unitaryGroup M ℂ) :
     (ofUnitary.{u, w} U).Lossless :=
-  SubInstrument.lossless_ofContraction _ (Matrix.mem_unitaryGroup_iff'.mp U.2)
+  SubInstrument.lossless_ofContraction _ (Matrix.mem_unitaryGroup_iff'.mp U.property)
 
 /-- Applying the identity unitary is `pure`. -/
 @[simp]
@@ -671,7 +671,7 @@ theorem post_ofUnitary_ofVector (U : Matrix.unitaryGroup M ℂ) (ψ : EuclideanS
     (hψ : ‖ψ‖ ≤ 1) (u : PUnit) :
     (ofUnitary.{u, w} U).post (.ofVector ψ hψ) u =
       .ofVector ((U : Matrix M M ℂ) •ᵥ ψ)
-        ((norm_applyVec_of_mem_unitaryGroup U.2 ψ).le.trans hψ) :=
+        ((norm_applyVec_of_mem_unitaryGroup U.property ψ).le.trans hψ) :=
   SubInstrument.post_ofContraction_ofVector ..
 
 /-- On the pure substate of `ψ`, applying a unitary returns its value with weight `‖ψ‖ ^ 2`. -/
@@ -680,7 +680,7 @@ theorem outcomeMeasure_ofUnitary_ofVector (U : Matrix.unitaryGroup M ℂ)
     (ofUnitary.{u, w} U).outcomeMeasure (.ofVector ψ hψ) =
       ENNReal.ofReal (‖ψ‖ ^ 2) • Measure.dirac PUnit.unit := by
   rw [ofUnitary, SubInstrument.outcomeMeasure_ofContraction_ofVector,
-    norm_applyVec_of_mem_unitaryGroup U.2]
+    norm_applyVec_of_mem_unitaryGroup U.property]
 
 /-- Vector form of the chain rule for a unitary step: the outcome measure of a computation that
 starts by applying `U`, on the pure substate of `ψ`, is the outcome measure of the rest on the
@@ -690,7 +690,7 @@ theorem outcomeMeasure_ofUnitary_bind_ofVector {β : Type w} [MeasurableSpace β
     (hψ : ‖ψ‖ ≤ 1) :
     (ofUnitary.{u, w} U >>= k).outcomeMeasure (.ofVector ψ hψ) =
       (k PUnit.unit).outcomeMeasure (.ofVector ((U : Matrix M M ℂ) •ᵥ ψ)
-        ((norm_applyVec_of_mem_unitaryGroup U.2 ψ).le.trans hψ)) :=
+        ((norm_applyVec_of_mem_unitaryGroup U.property ψ).le.trans hψ)) :=
   SubInstrument.outcomeMeasure_ofContraction_bind_ofVector ..
 
 end SubInstrument
