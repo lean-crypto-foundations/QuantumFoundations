@@ -234,7 +234,7 @@ private lemma spectralProjection_isEffect (X : Matrix n n ℂ) (hX : X.IsHermiti
   set U := hX.eigenvectorUnitary
   set d := fun i => if 0 ≤ hX.eigenvalues i then (1 : ℂ) else 0
   have hUU : (U : Matrix n n ℂ) * star (U : Matrix n n ℂ) = 1 :=
-    mem_unitaryGroup_iff.mp U.2
+    mem_unitaryGroup_iff.mp U.property
   have conj_psd : ∀ A : Matrix n n ℂ, A.PosSemidef →
       ((U : Matrix n n ℂ) * A * star (U : Matrix n n ℂ)).PosSemidef := by
     intro A hA
