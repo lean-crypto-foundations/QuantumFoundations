@@ -199,9 +199,9 @@ theorem toSubInstrument_toQComp (p : SubInstrument d d α) :
 positive. -/
 def equivCP : SubInstrument d d α ≃ {I : QComp d α // ∀ a, MatrixMap.IsCP (I.branch a)} where
   toFun p := ⟨p.toQComp, p.isCP_toQComp_branch⟩
-  invFun I := I.1.toSubInstrument I.2
+  invFun I := I.val.toSubInstrument I.property
   left_inv p := p.toSubInstrument_toQComp
-  right_inv I := Subtype.ext (I.1.toQComp_toSubInstrument I.2)
+  right_inv I := Subtype.ext (I.val.toQComp_toSubInstrument I.property)
 
 /-! ## Monad structure -/
 

@@ -298,7 +298,7 @@ theorem tsum_jointBranch_qpure_right (C₁ : QComp (Fin d₁) α) (b : β)
   set F := fun (p : α × β) => jointBranch C₁ (QComp.qpure b) p.1 p.2 ρ
   set G := fun (a : α) => jointBranch C₁ (QComp.qpure b) a b ρ
   change ∑' p, F p = ∑' a, G a
-  apply tsum_eq_tsum_of_ne_zero_bij (i := fun x => (x.1, b))
+  apply tsum_eq_tsum_of_ne_zero_bij (i := fun x => (x.val, b))
   · -- Injective
     intro x y h
     simp only [Prod.mk.injEq] at h

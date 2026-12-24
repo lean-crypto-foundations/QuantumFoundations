@@ -4,7 +4,7 @@ Finite-dimensional quantum information for cryptographic proofs in Lean 4, on Ma
 Shared by [CatCrypt](https://github.com/spitters/CatCrypt-core) and
 [VCVio](https://github.com/Verified-zkEVM/VCVio).
 
-This contribution holds CatCrypt-core's quantum foundation (Lean v4.35.0, Mathlib v4.35.0):
+This contribution holds CatCrypt-core's quantum foundation (Lean v4.37.0, Mathlib v4.37.0):
 
 | Module | Content |
 |---|---|
@@ -14,7 +14,8 @@ This contribution holds CatCrypt-core's quantum foundation (Lean v4.35.0, Mathli
 | `PartialTrace` | partial traces over `Fin (d₁ * d₂)` |
 | `TensorProduct` | Kronecker products of states and maps, local operations |
 | `KroneckerPSD` | positivity of Kronecker products |
-| `TraceNorm` | the trace norm and its bounds |
+| `TraceNorm` | the trace norm, its dual bound by Hermitian contractions (`trace_mul_re_le_traceNormH`), the triangle inequality |
+| `TraceDistance` | positive trace-nonincreasing maps (CPTP maps in particular) contract the trace norm and the trace distance |
 | `Measurement` | general and projective measurements as instruments |
 | `UnitaryChannel` | unitary channels |
 | `Instrument` | `QComp d α`: positive (maybe non-CP) branches, jointly sub-TP; a lawful monad |
@@ -32,6 +33,7 @@ This contribution holds CatCrypt-core's quantum foundation (Lean v4.35.0, Mathli
 | `LeftoverHash` | the leftover hash lemma for a 2-universal hash family |
 | `PrivacyAmplification` | the classical leftover hash lemma in min-entropy form |
 | `ForMathlib/MatrixPosSemidef` | `Re z ≤ √c` from `normSq z ≤ c` (a Mathlib candidate) |
+| `ForMathlib/Analysis/Matrix/Spectrum` | `tr(E X)` in the eigenbasis of a Hermitian `X` (a Mathlib candidate) |
 
 States, instruments, measurements and CP maps take the index of the system as any finite type.
 Two register conventions coexist. `PartialTrace` and `TensorProduct` flatten a bipartite system
@@ -48,13 +50,21 @@ relate the rest of the two developments.
 | `MatrixMap/Family`, `MatrixMap/Kraus` | summable families of maps and Kraus representations |
 | `MatrixMap/Norm`, `MatrixMap/OpNorm`, `MatrixMap/BlockNorm` | trace, operator and block norm bounds |
 | `MatrixMap/Completion` | matrix completion without increasing the operator norm (Parrott's theorem) |
+| `MatrixMap/PinchingCompletion` | matrix completion localized to invariant blocks |
+| `MatrixMap/Conjugation` | Kraus maps under amplification, partial traces and diagonal projections |
 | `MatrixMap/Pinching`, `MatrixMap/Commutant` | pinching maps and commutation bounds |
 | `MatrixMap/Comparison` | replacing Kraus operators before a trace-nonincreasing finishing map |
 | `MatrixMap/ProjectorEvent`, `MatrixMap/ProjectorPair` | projector events and pairs of projectors |
 | `DSubInstrument`, `SubInstrument` | instruments with dependent or fixed output registers |
+| `Subsystem` | a register factored as a selected register and its complement |
+| `SubInstrument/Subsystem` | subinstruments acting on a subsystem, leaving its complement unchanged |
+| `SubInstrument/Relabel`, `DSubInstrument/Relabel` | transporting input and output bases along equivalences |
+| `DSubInstrument/Observe` | outcome measures under framing, relabelling and continuations |
 | `Register` | finite quantum registers |
 | `Pure/Vector`, `Pure/Norm` | state vectors, matrix actions, and norm bounds |
-| `ForMathlib/Analysis/Matrix/PosSemidef` | bounds for positive semidefinite matrices |
+| `ForMathlib/Analysis/Matrix/PosSemidef` | bounds for positive semidefinite matrices; block-diagonal positivity |
+| `ForMathlib/Analysis/Matrix/Contraction` | contractions, isometries and Kronecker-product identities |
+| `ForMathlib/Algebra/Group/Conj` | conjugation by an involution in a monoid |
 | `ForMathlib/Analysis/Normed/Ring/Commutator` | norm bounds for commutators |
 | `Observe` | substates, post-measurement states, and Born outcome measures |
 | `Pure/State`, `Pure/Instrument`, `Pure/Tensor` | pure states, measurements, and tensors |

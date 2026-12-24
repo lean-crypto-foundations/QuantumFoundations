@@ -7,6 +7,7 @@ Authors: Quang Dao
 module
 public import QuantumFoundations.Pure.Norm
 public import QuantumFoundations.Pure.State
+public import QuantumFoundations.DSubInstrument.Observe
 
 /-!
 # Kraus branches on pure states
@@ -78,18 +79,6 @@ open Matrix WithLp
 universe u v w
 
 namespace Quantum
-
-namespace DSubInstrument
-
-variable {A : Type*} [Fintype A] {ι : Type*} {B : ι → Type*} [∀ i, Fintype (B i)]
-
-/-- On the zero substate every outcome has weight zero. -/
-theorem outcomeMeasure_eq_zero_of_matrix_eq_zero [MeasurableSpace ι] (p : DSubInstrument A ι B)
-    {ρ : SubState A} (hρ : ρ.matrix = 0) : p.outcomeMeasure ρ = 0 := by
-  ext s hs
-  simp [outcomeMeasure_apply _ _ hs, hρ]
-
-end DSubInstrument
 
 namespace SubInstrument
 
@@ -560,10 +549,10 @@ theorem outcomeMeasure_ofKraus_ofVector_apply (K : (i : ι) → Matrix (B i) A �
     (ofKraus K hK).outcomeMeasure (.ofVector ψ hψ) s =
       ENNReal.ofReal (∑ a with a ∈ s, ‖K a •ᵥ ψ‖ ^ 2) := by
   have hs : MeasurableSet s := s.toFinite.measurableSet
-  rw [outcomeMeasure_ofKraus_ofVector, Measure.coe_finsetSum, Finset.sum_apply,
+  rw [outcomeMeasure_ofKraus_ofVector, FunLike.coe_sum, Finset.sum_apply,
     ENNReal.ofReal_sum_of_nonneg fun _ _ ↦ sq_nonneg _, Finset.sum_filter]
   refine Finset.sum_congr rfl fun a _ ↦ ?_
-  rw [Measure.smul_apply, Measure.dirac_apply' _ hs, smul_eq_mul, Set.indicator_apply]
+  rw [smul_apply, Measure.dirac_apply' _ hs, smul_eq_mul, Set.indicator_apply]
   split_ifs <;> simp
 
 /-- Born rule for an event, as a real number. -/
@@ -595,13 +584,13 @@ theorem abs_outcomeMeasure_real_ofKraus_ofVector_sub_le
   have hreal (χ : EuclideanSpace ℂ A) (hχ : ‖χ‖ ≤ 1) :
       ((ofKraus K hK).outcomeMeasure (.ofVector χ hχ)).real s =
         ∑ a ∈ t, ‖K a •ᵥ χ‖ ^ 2 := by
-    rw [Measure.real, outcomeMeasure_ofKraus_ofVector, Measure.coe_finsetSum, Finset.sum_apply]
+    rw [Measure.real, outcomeMeasure_ofKraus_ofVector, FunLike.coe_sum, Finset.sum_apply]
     have heq : (∑ a, (ENNReal.ofReal (‖K a •ᵥ χ‖ ^ 2) • Measure.dirac a) s) =
         ENNReal.ofReal (∑ a ∈ t, ‖K a •ᵥ χ‖ ^ 2) := by
       rw [ENNReal.ofReal_sum_of_nonneg fun _ _ ↦ sq_nonneg _]
       simp only [t, Finset.sum_filter]
       refine Finset.sum_congr rfl fun a _ ↦ ?_
-      rw [Measure.smul_apply, smul_eq_mul]
+      rw [smul_apply, smul_eq_mul]
       rcases Measure.dirac_apply_eq_zero_or_one (a := a) (s := s) with ha | ha <;>
         simp [ha]
     rw [heq, ENNReal.toReal_ofReal (Finset.sum_nonneg fun _ _ ↦ sq_nonneg _)]
@@ -660,12 +649,12 @@ variable {M : Type u} [Fintype M] [DecidableEq M]
 value. -/
 @[expose]
 noncomputable def ofUnitary (U : Matrix.unitaryGroup M ℂ) : SubInstrument M M PUnit.{w + 1} :=
-  SubInstrument.ofContraction (U : Matrix M M ℂ) (l2_opNorm_le_one_of_mem_unitaryGroup U.2)
+  SubInstrument.ofContraction (U : Matrix M M ℂ) (l2_opNorm_le_one_of_mem_unitaryGroup U.property)
 
 /-- Applying a unitary is lossless. -/
 theorem lossless_ofUnitary (U : Matrix.unitaryGroup M ℂ) :
     (ofUnitary.{u, w} U).Lossless :=
-  SubInstrument.lossless_ofContraction _ (Matrix.mem_unitaryGroup_iff'.mp U.2)
+  SubInstrument.lossless_ofContraction _ (Matrix.mem_unitaryGroup_iff'.mp U.property)
 
 /-- Applying the identity unitary is `pure`. -/
 @[simp]
@@ -682,7 +671,7 @@ theorem post_ofUnitary_ofVector (U : Matrix.unitaryGroup M ℂ) (ψ : EuclideanS
     (hψ : ‖ψ‖ ≤ 1) (u : PUnit) :
     (ofUnitary.{u, w} U).post (.ofVector ψ hψ) u =
       .ofVector ((U : Matrix M M ℂ) •ᵥ ψ)
-        ((norm_applyVec_of_mem_unitaryGroup U.2 ψ).le.trans hψ) :=
+        ((norm_applyVec_of_mem_unitaryGroup U.property ψ).le.trans hψ) :=
   SubInstrument.post_ofContraction_ofVector ..
 
 /-- On the pure substate of `ψ`, applying a unitary returns its value with weight `‖ψ‖ ^ 2`. -/
@@ -691,7 +680,7 @@ theorem outcomeMeasure_ofUnitary_ofVector (U : Matrix.unitaryGroup M ℂ)
     (ofUnitary.{u, w} U).outcomeMeasure (.ofVector ψ hψ) =
       ENNReal.ofReal (‖ψ‖ ^ 2) • Measure.dirac PUnit.unit := by
   rw [ofUnitary, SubInstrument.outcomeMeasure_ofContraction_ofVector,
-    norm_applyVec_of_mem_unitaryGroup U.2]
+    norm_applyVec_of_mem_unitaryGroup U.property]
 
 /-- Vector form of the chain rule for a unitary step: the outcome measure of a computation that
 starts by applying `U`, on the pure substate of `ψ`, is the outcome measure of the rest on the
@@ -701,7 +690,7 @@ theorem outcomeMeasure_ofUnitary_bind_ofVector {β : Type w} [MeasurableSpace β
     (hψ : ‖ψ‖ ≤ 1) :
     (ofUnitary.{u, w} U >>= k).outcomeMeasure (.ofVector ψ hψ) =
       (k PUnit.unit).outcomeMeasure (.ofVector ((U : Matrix M M ℂ) •ᵥ ψ)
-        ((norm_applyVec_of_mem_unitaryGroup U.2 ψ).le.trans hψ)) :=
+        ((norm_applyVec_of_mem_unitaryGroup U.property ψ).le.trans hψ)) :=
   SubInstrument.outcomeMeasure_ofContraction_bind_ofVector ..
 
 end SubInstrument
