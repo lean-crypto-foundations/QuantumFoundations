@@ -26,7 +26,7 @@ set_option autoImplicit false
 
 namespace Matrix
 
-variable (I J R K : Type*) [Fintype I] [DecidableEq I] [Fintype J] [DecidableEq J]
+variable (I J R K : Type*) [Fintype I] [Fintype J]
   [CommSemiring K] [Semiring R] [StarRing R] [Algebra K R]
 
 /-- `Matrix.comp` as a star-algebra equivalence: a block matrix with blocks in `Matrix J J R`

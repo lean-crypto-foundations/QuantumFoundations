@@ -27,6 +27,7 @@ reindexing along `Prod.swap` (`Quantum.MatrixMap.amplify_submatrix_swap`).
 * `Quantum.MatrixMap.IsCP.toCompletelyPositiveMap` — a completely positive matrix map, bundled.
 * `CompletelyPositiveMap.isCP_toLinearMap` — the underlying linear map of a bundled completely
   positive map of matrix algebras is `IsCP`.
+* `Quantum.MatrixMap.equivCompletelyPositiveMap` — the two conversions as an equivalence.
 -/
 
 @[expose] public section
@@ -109,3 +110,18 @@ theorem isCP_toLinearMap (φ : Matrix A A ℂ →CP Matrix B B ℂ) :
   (MatrixMap.isCP_iff_map_cstarMatrix_nonneg _).mpr φ.map_cstarMatrix_nonneg'
 
 end CompletelyPositiveMap
+
+namespace Quantum.MatrixMap
+
+variable {A B : Type*} [Fintype A] [DecidableEq A] [Fintype B] [DecidableEq B]
+
+/-- Completely positive matrix maps are equivalent to Mathlib's bundled completely positive maps
+between the matrix algebras. Both directions keep the underlying linear map. -/
+def equivCompletelyPositiveMap :
+    {Φ : MatrixMap A B // Φ.IsCP} ≃ (Matrix A A ℂ →CP Matrix B B ℂ) where
+  toFun Φ := Φ.2.toCompletelyPositiveMap
+  invFun φ := ⟨φ.toLinearMap, φ.isCP_toLinearMap⟩
+  left_inv _ := rfl
+  right_inv _ := rfl
+
+end Quantum.MatrixMap
