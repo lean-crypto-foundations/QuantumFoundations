@@ -30,6 +30,7 @@ public import QuantumFoundations.PrivacyAmplification
 
 -- From VCVio.
 public import QuantumFoundations.ForMathlib.Algebra.Group.Conj
+public import QuantumFoundations.ForMathlib.Analysis.Complex.Basic
 public import QuantumFoundations.ForMathlib.Analysis.Matrix.Contraction
 public import QuantumFoundations.ForMathlib.Analysis.Matrix.PosSemidef
 public import QuantumFoundations.ForMathlib.Analysis.Normed.Ring.Commutator
