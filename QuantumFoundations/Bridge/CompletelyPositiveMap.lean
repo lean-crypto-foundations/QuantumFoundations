@@ -119,7 +119,7 @@ variable {A B : Type*} [Fintype A] [DecidableEq A] [Fintype B] [DecidableEq B]
 between the matrix algebras. Both directions keep the underlying linear map. -/
 def equivCompletelyPositiveMap :
     {Φ : MatrixMap A B // Φ.IsCP} ≃ (Matrix A A ℂ →CP Matrix B B ℂ) where
-  toFun Φ := Φ.2.toCompletelyPositiveMap
+  toFun Φ := Φ.property.toCompletelyPositiveMap
   invFun φ := ⟨φ.toLinearMap, φ.isCP_toLinearMap⟩
   left_inv _ := rfl
   right_inv _ := rfl
