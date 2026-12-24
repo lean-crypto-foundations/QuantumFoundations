@@ -209,17 +209,17 @@ theorem l2_opNorm_le_of_submatrix_le [DecidableEq n] {κ : Type*} [DecidableEq �
     ‖A‖ ≤ c := by
   refine l2_opNorm_le_of_sum_norm_mulVec_sq_le hc fun v ↦ ?_
   have hrow (k : κ) (i : {i // βm i = k}) :
-      (A *ᵥ v) i.1 = (A.submatrix Subtype.val (Subtype.val : {j // βn j = k} → n) *ᵥ
-        fun j ↦ v j.1) i := by
+      (A *ᵥ v) i.val = (A.submatrix Subtype.val (Subtype.val : {j // βn j = k} → n) *ᵥ
+        fun j ↦ v j.val) i := by
     simp only [mulVec, dotProduct, submatrix_apply]
     rw [← Finset.sum_subtype (Finset.univ.filter fun j ↦ βn j = k) (by simp)
-      (fun j ↦ A i.1 j * v j), Finset.sum_filter]
+      (fun j ↦ A i.val j * v j), Finset.sum_filter]
     refine Finset.sum_congr rfl fun j _ ↦ ?_
     split_ifs with h
     · rfl
-    · have h0 : A i.1 j = 0 := by
+    · have h0 : A i.val j = 0 := by
         by_contra h'
-        exact h ((hA _ _ h').symm.trans i.2)
+        exact h ((hA _ _ h').symm.trans i.property)
       simp [h0]
   have hblk (k : κ) : ∑ i ∈ Finset.univ.filter (fun i ↦ βm i = k), ‖(A *ᵥ v) i‖ ^ 2 ≤
       c ^ 2 * ∑ j ∈ Finset.univ.filter (fun j ↦ βn j = k), ‖v j‖ ^ 2 := by
