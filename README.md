@@ -32,7 +32,10 @@ This contribution holds CatCrypt-core's quantum foundation (Lean v4.37.0, Mathli
 | `LeftoverHash` | the leftover hash lemma for a 2-universal hash family |
 | `PrivacyAmplification` | the classical leftover hash lemma in min-entropy form |
 | `Bridge/CPMap` | `CPMap` and `MatrixMap` agree: CP, TP, sub-TP, Choi's theorem, trace duals, channels |
+| `Bridge/CompletelyPositiveMap` | `MatrixMap.IsCP` agrees with Mathlib's `CompletelyPositiveMap` on complex matrices |
 | `ForMathlib/MatrixPosSemidef` | `Re z ≤ √c` from `normSq z ≤ c` (a Mathlib candidate) |
+| `ForMathlib/Data/Matrix/Composition` | `Matrix.comp` as a star algebra equivalence |
+| `ForMathlib/Analysis/CStarAlgebra/CStarMatrix` | a `CStarMatrix` of complex matrices is nonnegative iff its flattening is positive semidefinite |
 | `ForMathlib/Analysis/Matrix/Spectrum` | `tr(E X)` in the eigenbasis of a Hermitian `X` (a Mathlib candidate) |
 
 States, instruments, measurements and CP maps take the index of the system as any finite type.
